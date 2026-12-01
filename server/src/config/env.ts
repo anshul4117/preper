@@ -41,7 +41,7 @@ if (!parsed.success) {
 export const env = {
   ...parsed.data,
   allowedOrigins: parsed.data.CLIENT_ORIGIN.split(',')
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/^['"]|['"]$/g, '').replace(/\/+$/, ''))
     .filter(Boolean),
   adminEmail: parsed.data.ADMIN_EMAIL ? parsed.data.ADMIN_EMAIL.toLowerCase() : '',
   googleEnabled: Boolean(parsed.data.GOOGLE_CLIENT_ID && parsed.data.GOOGLE_CLIENT_SECRET),

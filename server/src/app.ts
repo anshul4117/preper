@@ -38,7 +38,16 @@ export function createApp() {
           callback(null, true);
           return;
         }
-        if (env.allowedOrigins.includes(origin)) {
+        const normalizedOrigin = origin.replace(/\/+$/, '');
+        const allowed = env.allowedOrigins.some((pattern) => {
+          if (pattern === normalizedOrigin) return true;
+          if (pattern.startsWith('https://*.')) {
+            const suffix = pattern.slice('https://*'.length);
+            return normalizedOrigin.startsWith('https://') && normalizedOrigin.endsWith(suffix);
+          }
+          return false;
+        });
+        if (allowed) {
           callback(null, true);
           return;
         }
