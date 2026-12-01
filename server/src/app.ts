@@ -64,6 +64,10 @@ export function createApp() {
   app.use(express.json({ limit: '320kb' }));
   app.use(mongoSanitize());
 
+  app.get('/', (_req, res) => {
+    res.json({ ok: true, service: 'prep-scrapbook-api', health: '/api/health' });
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'prep-scrapbook-api' });
   });

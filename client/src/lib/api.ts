@@ -1,6 +1,9 @@
 import { ApiErrorResponse } from '@prep-scrapbook/shared';
 
-const BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const BASE_URL = (import.meta.env.VITE_API_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
 
 let accessToken: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;
