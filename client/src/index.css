@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Caveat", "Comic Sans MS", cursive, sans-serif;
+  --font-sans: "Patrick Hand", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-stamp: "Special Elite", "Courier New", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --paper: #fbf5e6;
+  --paper-soft: #f5ebd4;
+  --kraft: #d9c3a0;
+  --kraft-deep: #c7ad84;
+  --ink: #2b2a33;
+  --ink-muted: #555260;
+  --tomato: #e4572e;
+  --mustard: #f2b134;
+  --teal: #2a9d8f;
+  --sky: #4ea8de;
+  --lilac: #8e6bbf;
+  --pink: #f4a7b9;
+
+  --surface-desk: #ede0c8;
+  --surface-card: #fbf5e6;
+  --surface-card-alt: #f3e7ce;
+  --border-ink: #3c3843;
+  --border-soft: #cbb896;
+  --grid-line: rgba(78, 168, 222, 0.17);
+  --ruled-line: rgba(78, 168, 222, 0.24);
+  --margin-line: rgba(228, 87, 46, 0.35);
+  --shadow-paper: 3px 4px 0px rgba(43, 42, 51, 0.16);
+  --shadow-polaroid: 0 6px 14px rgba(43, 42, 51, 0.15), 2px 3px 0 rgba(43, 42, 51, 0.12);
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --paper: #232c45;
+  --paper-soft: #2a3452;
+  --kraft: #1b2236;
+  --kraft-deep: #141a2b;
+  --ink: #f4f1ea;
+  --ink-muted: #c2c8d8;
+
+  --surface-desk: #1b2236;
+  --surface-card: #232c45;
+  --surface-card-alt: #2b3654;
+  --border-ink: #92a0c0;
+  --border-soft: #3b4768;
+  --grid-line: rgba(78, 168, 222, 0.14);
+  --ruled-line: rgba(142, 168, 222, 0.16);
+  --margin-line: rgba(244, 167, 185, 0.28);
+  --shadow-paper: 3px 4px 0px rgba(8, 12, 24, 0.55);
+  --shadow-polaroid: 0 8px 18px rgba(5, 8, 18, 0.5), 2px 3px 0 rgba(5, 8, 18, 0.45);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  background-color: var(--surface-desk);
+  accent-color: var(--tomato);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(43, 42, 51, 0.08) 1px, transparent 1px);
+  background-size: 120px 120px, 20px 20px;
+}
+
+html.dark body {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+    radial-gradient(rgba(244, 241, 234, 0.08) 1px, transparent 1px);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-stamp {
+  font-family: var(--font-stamp);
+}
+
+/* Grid-notebook background */
+.bg-grid-notebook {
+  background-color: var(--surface-card);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Lined notebook paper */
+.bg-lined-paper {
+  background-color: var(--surface-card);
+  background-image:
+    linear-gradient(to right, transparent 36px, var(--margin-line) 36px, var(--margin-line) 37.5px, transparent 37.5px),
+    repeating-linear-gradient(to bottom, transparent, transparent 27px, var(--ruled-line) 27px, var(--ruled-line) 28px);
+  line-height: 28px;
+}
+
+.ruled-textarea {
+  background-color: var(--surface-card-alt);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--ruled-line) 27px,
+    var(--ruled-line) 28px
+  );
+  background-position: 0 6px;
+  line-height: 28px;
+}
+
+/* Scrapbook paper card */
+.scrap-paper {
+  background-color: var(--surface-card);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-paper);
+}
+
+.scrap-polaroid {
+  background-color: #f9f1de;
+  border: 1.5px solid #d2c1a4;
+  box-shadow: var(--shadow-polaroid);
+}
+
+html.dark .scrap-polaroid {
+  background-color: #252f4a;
+  border-color: #3f4b6e;
+}
+
+/* Stitched dashed border */
+.stitched-box {
+  border: 2px dashed var(--border-soft);
+}
+
+/* Torn bottom paper edge */
+.torn-edge {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 94%,
+    96% 99%, 91% 93%, 86% 98%, 80% 93%, 75% 99%,
+    69% 94%, 63% 98%, 57% 93%, 51% 99%, 45% 94%,
+    39% 98%, 33% 93%, 27% 99%, 21% 94%, 15% 98%,
+    9% 93%, 4% 98%, 0% 94%
+  );
+}
+
+/* Marker highlight behind headings */
+.marker-highlight {
+  background: linear-gradient(
+    104deg,
+    rgba(242, 177, 52, 0) 0.9%,
+    rgba(242, 177, 52, 0.52) 2.4%,
+    rgba(242, 177, 52, 0.42) 96%,
+    rgba(242, 177, 52, 0) 98%
+  );
+  padding: 0 0.35rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+html.dark .marker-highlight {
+  background: linear-gradient(
+    104deg,
+    rgba(242, 177, 52, 0) 0.9%,
+    rgba(242, 177, 52, 0.28) 2.4%,
+    rgba(242, 177, 52, 0.22) 96%,
+    rgba(242, 177, 52, 0) 98%
+  );
+}
+
+/* Native dialog containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(20, 24, 38, 0.58);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Respect reduced motion: disable rotations, wobble, and transitions */
+@media (prefers-reduced-motion: reduce) {
+  .scrap-rotate,
+  .scrap-wobble {
+    transform: none !important;
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
