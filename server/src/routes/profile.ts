@@ -13,6 +13,7 @@ import { RefreshTokenModel } from '../models/RefreshToken.js';
 import { toPublicUser, UserModel } from '../models/User.js';
 import { getActiveRoadmap, getAllRoadmapItemIds } from '../services/roadmapService.js';
 import { AppError } from '../utils/errors.js';
+import { getRefreshCookieClearOptions, REFRESH_COOKIE_NAME } from './auth.js';
 
 export const profileRouter = Router();
 
@@ -197,7 +198,7 @@ profileRouter.delete('/', requireAuth, async (req, res, next) => {
       UserModel.findByIdAndDelete(userId),
     ]);
 
-    res.clearCookie('ps_refresh_token', { path: '/api/auth' });
+    res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
     res.json({ ok: true });
   } catch (err) {
     next(err);

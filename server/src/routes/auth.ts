@@ -27,18 +27,24 @@ import { sendPasswordResetEmail } from '../utils/mailer.js';
 
 export const authRouter = Router();
 
-const REFRESH_COOKIE_NAME = 'ps_refresh_token';
+export const REFRESH_COOKIE_NAME = 'ps_refresh_token';
 const MAX_FAILED_LOGINS = 5;
 const LOCK_DURATION_MS = 15 * 60 * 1000;
 const REFRESH_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const RESET_TTL_MS = 30 * 60 * 1000;
 
-function getRefreshCookieOptions(): CookieOptions {
+export function getRefreshCookieClearOptions(): CookieOptions {
   return {
     httpOnly: true,
-    secure: env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    secure: env.COOKIE_SAME_SITE === 'none' || env.NODE_ENV === 'production',
+    sameSite: env.COOKIE_SAME_SITE,
     path: '/api/auth',
+  };
+}
+
+function getRefreshCookieOptions(): CookieOptions {
+  return {
+    ...getRefreshCookieClearOptions(),
     maxAge: REFRESH_TTL_MS,
   };
 }
@@ -186,7 +192,7 @@ authRouter.post('/refresh', authRateLimiter, requireCsrfHeader, async (req, res,
     try {
       payload = verifyRefreshToken(rawToken);
     } catch {
-      res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+      res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
       throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Refresh token is invalid or expired');
     }
 
@@ -194,7 +200,7 @@ authRouter.post('/refresh', authRateLimiter, requireCsrfHeader, async (req, res,
     const tokenDoc = await RefreshTokenModel.findOne({ tokenHash });
 
     if (!tokenDoc || tokenDoc.expiresAt.getTime() <= Date.now()) {
-      res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+      res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
       throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Refresh token is invalid or expired');
     }
 
@@ -204,7 +210,7 @@ authRouter.post('/refresh', authRateLimiter, requireCsrfHeader, async (req, res,
         { familyId: tokenDoc.familyId, revokedAt: null },
         { $set: { revokedAt: new Date() } }
       );
-      res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+      res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
       throw new AppError(
         401,
         'TOKEN_REUSE_DETECTED',
@@ -214,7 +220,7 @@ authRouter.post('/refresh', authRateLimiter, requireCsrfHeader, async (req, res,
 
     const user = await UserModel.findById(payload.sub);
     if (!user) {
-      res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+      res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
       throw new AppError(401, 'USER_NOT_FOUND', 'Account no longer exists');
     }
 
@@ -248,7 +254,7 @@ authRouter.post('/logout', async (req, res, next) => {
         { $set: { revokedAt: new Date() } }
       );
     }
-    res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+    res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
     res.json({ ok: true });
   } catch (err) {
     next(err);
@@ -261,7 +267,7 @@ authRouter.post('/logout-all', requireAuth, async (req, res, next) => {
       { userId: req.user!.userId, revokedAt: null },
       { $set: { revokedAt: new Date() } }
     );
-    res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
+    res.clearCookie(REFRESH_COOKIE_NAME, getRefreshCookieClearOptions());
     res.json({ ok: true });
   } catch (err) {
     next(err);

@@ -28,6 +28,7 @@ const envSchema = z.object({
     .optional()
     .default('http://localhost:4000/api/auth/google/callback'),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(60),
+  COOKIE_SAME_SITE: z.enum(['strict', 'lax', 'none']).default('strict'),
 });
 
 const parsed = envSchema.safeParse(process.env);
